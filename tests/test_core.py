@@ -5,11 +5,14 @@ is supporting correctness (independent keys, exceptions, sequential calls).
 """
 
 from __future__ import annotations
+
 import threading
 import time
 
 import pytest
+
 from flightlock.core import SingleFlightGroup
+
 
 def test_single_caller_gets_correct_value():
     group = SingleFlightGroup()

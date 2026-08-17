@@ -16,7 +16,7 @@ every waiting follower is blocked on.
 from __future__ import annotations
 
 import threading
-from typing import Any, Callable, Optional
+from typing import Any, Callable
 
 
 class _Call:
@@ -30,7 +30,7 @@ class _Call:
     def __init__(self) -> None:
         self.done = threading.Event()
         self.value: Any = None
-        self.error: Optional[BaseException] = None
+        self.error: BaseException = None
 
 
 class SingleFlightGroup:
