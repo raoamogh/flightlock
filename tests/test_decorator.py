@@ -133,3 +133,24 @@ def test_two_decorated_functions_do_not_share_backend():
     fn_b()
 
     assert fn_a.cache_backend is not fn_b.cache_backend
+
+def test_jitter_can_be_disabled_for_exact_ttl():
+    """With jitter=False, the TTL used should be exactly what was passed,
+    not randomized — useful when a caller wants precise expiry timing.
+    """
+    from flightlock.backends.memory import MemoryBackend
+
+    backend = MemoryBackend()
+
+    @cached(ttl=10, backend=backend, jitter=False)
+    def get_value():
+        return "result"
+
+    get_value()
+    key = list(backend._store.keys())[0]
+    _, expires_at = backend._store[key]
+
+    import time
+    remaining = expires_at - time.monotonic()
+    # Should be very close to 10s, not jittered
+    assert 9.9 <= remaining <= 10.0

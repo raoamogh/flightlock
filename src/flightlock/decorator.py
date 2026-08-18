@@ -17,12 +17,15 @@ from typing import Any, Callable
 from flightlock.backends.base import Backend
 from flightlock.backends.memory import MemoryBackend
 from flightlock.core import SingleFlightGroup
+from flightlock.jitter import apply_jitter
 
 
 def cached(
         ttl: float,
         backend: Backend | None = None,
         key_fn: Callable[..., str] | None = None,
+        jitter: bool = True,
+        jitter_spread: float = 0.1,
 ) -> Callable:
     """Cache a function's return value, with stampede protection.
 
@@ -34,6 +37,10 @@ def cached(
             function's arguments (same *args, **kwargs signature). Defaults
             to a SHA-256 hash of the function's qualified name plus its
             arguments' repr.
+        jitter: whether to randomize actual TTL slightly to avoid many
+            keys expiring in the same instant. Default True.
+        jitter_spread: fraction of ttl to jitter by, in either direction.
+            Only used if jitter=True. Default 0.1 (+/-10%).
     """
 
 
@@ -63,7 +70,8 @@ def cached(
                 if val is not None:
                     return val
                 result = func(*args, **kwargs)
-                _backend.set(key, result, ttl)
+                effective_ttl = apply_jitter(ttl, jitter_spread) if jitter else ttl
+                _backend.set(key, result, effective_ttl)
                 return result
 
             return _group.execute(key, compute)
