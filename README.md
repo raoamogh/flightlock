@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="flightlock banner" width="100%">
+  <img src="https://raw.githubusercontent.com/raoamogh/flightlock/main/assets/banner.svg" alt="flightlock banner" width="100%">
 </p>
 
 <p align="center">

@@ -20,7 +20,7 @@ Basic usage:
 from flightlock.decorator import cached
 from flightlock.exceptions import BackendError, FlightlockError, LockTimeoutError
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "cached",
