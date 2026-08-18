@@ -29,12 +29,14 @@ dependencies = []
 
 [project.optional-dependencies]
 redis = ["redis>=5.0.0"]
+metrics = ["prometheus-client>=0.20.0"]
 dev = [
     "pytest>=7.4.0",
     "pytest-asyncio>=0.21.0",
     "pytest-cov>=4.1.0",
     "ruff>=0.4.0",
     "redis>=5.0.0",
+    "prometheus-client>=0.20.0",
 ]
 
 [project.urls]
